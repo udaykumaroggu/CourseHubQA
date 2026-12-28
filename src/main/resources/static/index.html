@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CourseHub QA — Academic administration</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark">CH</span> CourseHub <small>QA</small></a><div class="account"><span id="account">Connecting…</span><button id="logout" class="secondary" type="button">Sign out</button></div></header>
+<div class="layout">
+<aside><p class="eyebrow">ACADEMICS</p><nav id="nav" aria-label="Dashboard sections"><button data-view="courses" class="active">Courses</button><button data-view="students">Students</button><button data-view="instructors">Instructors</button><button data-view="enrollments">Enrollments</button></nav><div class="side-note">Academic records<br><small>Local H2 database</small></div></aside>
+<main>
+<div class="heading"><div><p class="eyebrow">ACADEMIC ADMINISTRATION</p><h1>Manage your academy</h1><p class="sub">Course capacity, learner records and enrollment activity.</p></div><button class="secondary" id="refresh">Refresh</button></div>
+<section class="stats" aria-label="Summary"><article><small>Students</small><strong id="stat-students">—</strong></article><article><small>Instructors</small><strong id="stat-instructors">—</strong></article><article><small>Courses</small><strong id="stat-courses">—</strong></article><article><small>Enrollments</small><strong id="stat-enrollments">—</strong></article></section>
+<section class="panel"><div class="panel-head"><div><h2 id="view-title">Courses</h2><p id="view-description">Browse the course catalog.</p></div><button id="add" class="primary">Add course</button></div>
+<div class="toolbar"><form id="filter"><input type="search" id="search" placeholder="Search course title…" aria-label="Search"><button class="secondary" type="submit">Search</button></form><small id="result-count"></small></div>
+<div id="status" role="status" aria-live="polite"></div><div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+<div class="pagination"><button id="prev" class="secondary">Previous</button><span id="page-label">Page 1</span><button id="next" class="secondary">Next</button></div></section>
+<section class="panel capacity"><div class="panel-head"><div><h2>Seat availability</h2><p>Enrollment counts and open seats from the database.</p></div></div><div id="availability" class="availability"></div></section>
+</main></div>
+<dialog id="editor"><form id="edit-form"><div class="dialog-head"><h2 id="dialog-title">Edit record</h2><button type="button" id="close" class="secondary" aria-label="Close dialog">Close</button></div><div id="fields"></div><p id="form-error" role="alert"></p><button class="primary" id="save" type="submit">Save record</button></form></dialog>
+</body></html>

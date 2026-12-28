@@ -1,0 +1,53 @@
+ID,Type,Scenario,Input,Expected,Actual status
+01,Unit,One remaining seat,capacity 3 occupied 2,true,PASS
+02,Unit,Full course,capacity 3 occupied 3,false,PASS
+03,Unit,Negative enrollment,capacity 3 occupied -1,false,PASS
+04,Boundary,Zero capacity,"0,0",false,PASS
+05,Boundary,Highest valid capacity,"500,499",true,PASS
+06,Regression,Capacity above upper limit,"501,0",false,PASS after fix
+07,Regression,Integer extreme capacity,"2147483647,0",false,PASS after fix
+08,Unit,Reduce below count,"1,2",false,PASS
+09,Boundary,Minimum grade,0,valid,PASS
+10,Boundary,Maximum grade,100,valid,PASS
+11,Boundary,Below grade minimum,-1,invalid,PASS
+12,Boundary,Above grade maximum,101,invalid,PASS
+13,Unit,Availability,"3,2",1,PASS
+14,Regression,Partial course update,null instructor,original state retained,Pending Maven
+15,Regression,Invalid code/title,blank,exception,Pending Maven
+16,Integration,Create learner and instructor,valid,201,Pending Maven
+17,Integration,Update master data,valid,200,Pending Maven
+18,Integration,Delete linked instructor,course exists,409,Pending Maven
+19,Integration,Duplicate enrollment,same pair,409,Pending Maven
+20,Integration,Full course,second learner,409,Pending Maven
+21,Integration,Cancel enrollment,valid,204; seat freed,Pending Maven
+22,Integration,Concurrent last seat,two requests,one committed,Pending Maven
+23,Integration,Capacity below enrollment,valid numeric but too small,409,Pending Maven
+24,Integration,DTO relationship query,paged,<=2 prepared statements,Pending Maven
+25,API,Invalid name/email,"blank,invalid",400,Pending Maven
+26,API,Duplicate student email,case-insensitive duplicate,409,Pending Maven
+27,API,Missing ID,999999,404,Pending Maven
+28,API,Invalid sort field,fakeField,400,Pending Maven
+29,API,Invalid page size,0,400,Pending Maven
+30,Security,Public health,anonymous,200,Pending Maven
+31,Security,Protected summary,anonymous,401,Pending Maven
+32,Security,Wrong credentials,invalid password,401,Pending Maven
+33,Security,Registrar read,valid,200,Pending Maven
+34,Security,Password hashing,hash against raw,match but not equal,Pending Maven
+35,Security,Registrar master write,valid CSRF,403,Pending Maven
+36,Security,Admin master write,valid CSRF,201,Pending Maven
+37,Security,Missing CSRF,admin,403,Pending Maven
+38,Security,Registrar enrollment,valid data,201,Pending Maven
+39,Security,Registrar grade,valid CSRF,403,Pending Maven
+40,Security,Admin grade,100,200,Pending Maven
+41,API,Unexpected JSON field,extra=true,400,Pending Maven
+42,API,Trailing JSON object,two objects,400,Pending Maven
+43,API,Fractional grade,89.9,400 no mutation,Pending Maven
+44,Security,Session role and token,registrar,"200, role, token",Pending Maven
+45,Frontend,Admin grade,ADMIN,allowed,PASS
+46,Frontend,Registrar restricted actions,REGISTRAR,denied,PASS
+47,Frontend,Registrar enrollment/cancel,REGISTRAR,allowed,PASS
+48,Frontend,Encoded search,Java & SQL,decoded original,PASS
+49,Frontend,Integer boundaries,"grade 0,100,-1,101,89.9",correct,PASS
+50,Frontend,CSRF and JSON,POST,correct headers and body,PASS
+51,Frontend,Error message,400,shown to caller,PASS
+52,Frontend,No content,204,null,PASS

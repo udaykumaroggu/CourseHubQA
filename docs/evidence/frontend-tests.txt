@@ -1,0 +1,16 @@
+✔ admin can grade (1.123046ms)
+✔ registrar cannot change master records or grade (0.13223ms)
+✔ registrar can enroll and cancel (0.142776ms)
+✔ search encoded safely (0.290439ms)
+✔ grade accepts endpoints only for integer values (0.334636ms)
+✔ requests send CSRF and JSON (0.259923ms)
+✔ validation errors surface (0.321516ms)
+✔ 204 responses require no JSON (0.130437ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.963387

@@ -1,0 +1,10 @@
+@base = http://localhost:8086
+
+### Public health
+GET {{base}}/api/health
+
+### Unauthorized request (no credentials)
+GET {{base}}/api/summary
+
+# For authenticated requests use the Postman collection, or sign in through
+# the browser and use the same-origin dashboard. Mutations require CSRF.

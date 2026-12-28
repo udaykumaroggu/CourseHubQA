@@ -1,0 +1,14 @@
+PASS one remaining seat
+PASS full course
+PASS negative count
+PASS zero capacity
+PASS capacity 500 allowed
+FAIL invalid capacity 501 rejected
+FAIL integer overflow edge capacity rejected
+PASS capacity cannot fall below occupancy
+PASS grade zero
+PASS grade 100
+PASS grade negative
+PASS grade above 100
+PASS available seats
+Passed: 11, Failed: 2

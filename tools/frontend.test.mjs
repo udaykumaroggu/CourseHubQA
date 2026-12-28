@@ -1,0 +1,11 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {canWrite,pageUrl,wholeNumber,request} from "../src/main/resources/static/client.mjs";
+test("admin can grade",()=>assert.equal(canWrite("ADMIN","enrollments","grade"),true));
+test("registrar cannot change master records or grade",()=>{assert.equal(canWrite("REGISTRAR","courses","create"),false);assert.equal(canWrite("REGISTRAR","enrollments","grade"),false);});
+test("registrar can enroll and cancel",()=>{assert.equal(canWrite("REGISTRAR","enrollments","create"),true);assert.equal(canWrite("REGISTRAR","enrollments","delete"),true);});
+test("search encoded safely",()=>assert.equal(new URL("http://localhost"+pageUrl("courses",1,"Java & SQL")).searchParams.get("search"),"Java & SQL"));
+test("grade accepts endpoints only for integer values",()=>{assert.equal(wholeNumber("0",0,100),0);assert.equal(wholeNumber("100",0,100),100);for(const v of ["","-1","101","89.9"])assert.throws(()=>wholeNumber(v,0,100));});
+test("requests send CSRF and JSON",async()=>{const result=await request("/api/courses",{method:"POST",body:{capacity:3},session:{csrfHeader:"X-CSRF-TOKEN",csrfToken:"abc"}},async(path,opts)=>{assert.equal(opts.headers["X-CSRF-TOKEN"],"abc");assert.equal(opts.credentials,"same-origin");assert.equal(opts.body,'{"capacity":3}');return {ok:true,status:201,json:async()=>({id:1})};});assert.equal(result.id,1);});
+test("validation errors surface",async()=>assert.rejects(request("/api/grade",{},async()=>({ok:false,status:400,json:async()=>({message:"Invalid grade"})})),/Invalid grade/));
+test("204 responses require no JSON",async()=>assert.equal(await request("/api/enrollments/1",{method:"DELETE"},async()=>({ok:true,status:204})),null));
